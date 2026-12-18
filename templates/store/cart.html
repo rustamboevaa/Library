@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Savatcha — Kitob Olami{% endblock %}
+{% block content %}
+<div class="section-heading"><div><p class="eyebrow">XARIDLARINGIZ</p><h1>Savatcha</h1></div></div>
+{% if items %}
+<div class="cart-layout"><div class="cart-items">
+{% for item in items %}<div class="cart-row">
+  <div class="mini-cover">📗</div><div class="cart-book"><h3>{{ item.book.title }}</h3><p>{{ item.book.author }}</p><strong>{{ item.book.price|floatformat:0 }} so'm</strong></div>
+  <form method="post" action="{% url 'store:cart_update' item.book.id %}" class="quantity">{% csrf_token %}<input type="number" min="1" max="{{ item.book.stock }}" name="quantity" value="{{ item.quantity }}"><button class="small-btn">Yangilash</button></form>
+  <div class="subtotal">{{ item.subtotal|floatformat:0 }} so'm</div>
+  <form method="post" action="{% url 'store:cart_remove' item.book.id %}">{% csrf_token %}<button class="remove-btn">×</button></form>
+</div>{% endfor %}
+</div><aside class="summary"><h2>Buyurtma xulosasi</h2><div class="summary-line"><span>Jami</span><strong>{{ total|floatformat:0 }} so'm</strong></div><a class="btn full" href="{% url 'store:checkout' %}">Buyurtma berish</a><a class="back-link" href="{% url 'store:home' %}">Xaridni davom ettirish</a></aside></div>
+{% else %}<div class="empty"><div class="empty-icon">🛒</div><h2>Savatchangiz bo'sh</h2><p>Hali savatchaga kitob qo'shmadingiz.</p><a class="btn" href="{% url 'store:home' %}">Kitoblarni ko'rish</a></div>{% endif %}
+{% endblock %}

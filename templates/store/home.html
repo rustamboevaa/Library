@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Kitoblar — Kitob Olami{% endblock %}
+{% block content %}
+<section class="hero">
+  <div><p class="eyebrow">BILIM OLAMIGA XUSH KELIBSIZ</p><h1>Sevimli kitobingizni <span>toping.</span></h1><p>O'qing, o'rganing va yangi olamlarni kashf eting.</p></div>
+  <div class="hero-art">📖</div>
+</section>
+<form class="filters" method="get">
+  <input type="search" name="q" value="{{ query }}" placeholder="Kitob yoki muallif nomini yozing...">
+  <select name="category"><option value="">Barcha kategoriyalar</option>{% for category in categories %}<option value="{{ category.id }}" {% if selected_category == category.id|stringformat:"s" %}selected{% endif %}>{{ category.name }}</option>{% endfor %}</select>
+  <button class="btn" type="submit">Qidirish</button>
+</form>
+<div class="section-heading"><div><p class="eyebrow">KATALOG</p><h2>Kitoblar</h2></div><span>{{ books|length }} ta natija</span></div>
+<div class="book-grid">
+{% for book in books %}
+  <article class="book-card">
+    <a class="cover" href="{% url 'store:book_detail' book.pk %}">
+      {% if book.cover %}<img src="{{ book.cover.url }}" alt="{{ book.title }}">{% else %}<div class="placeholder">📘<small>{{ book.category.name|default:"Kitob" }}</small></div>{% endif %}
+    </a>
+    <div class="book-info"><p class="category">{{ book.category.name|default:"Umumiy" }}</p><h3><a href="{% url 'store:book_detail' book.pk %}">{{ book.title }}</a></h3><p class="author">{{ book.author }}</p><div class="card-bottom"><strong>{{ book.price|floatformat:0 }} so'm</strong>
+      <form method="post" action="{% url 'store:cart_add' book.id %}">{% csrf_token %}<button class="add-btn" aria-label="Savatchaga qo'shish">+</button></form>
+    </div></div>
+  </article>
+{% empty %}<div class="empty"><h3>Kitob topilmadi</h3><p>Boshqa so'z bilan qidirib ko'ring.</p></div>{% endfor %}
+</div>
+{% endblock %}

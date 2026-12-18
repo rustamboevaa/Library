@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ book.title }} — Kitob Olami{% endblock %}
+{% block content %}
+<div class="detail">
+  <div class="detail-cover">{% if book.cover %}<img src="{{ book.cover.url }}" alt="{{ book.title }}">{% else %}<div class="placeholder big">📘</div>{% endif %}</div>
+  <div class="detail-info"><p class="eyebrow">{{ book.category.name|default:"Kitob" }}</p><h1>{{ book.title }}</h1><p class="author">{{ book.author }}</p><p class="description">{{ book.description|default:"Bu kitob haqida ma'lumot tez orada qo'shiladi." }}</p><h2 class="price">{{ book.price|floatformat:0 }} so'm</h2><p class="stock">Omborda: {{ book.stock }} dona</p>
+    <form method="post" action="{% url 'store:cart_add' book.id %}">{% csrf_token %}<button class="btn" {% if not book.stock %}disabled{% endif %}>Savatchaga qo'shish</button></form>
+    <p><a class="back-link" href="{% url 'store:home' %}">← Katalogga qaytish</a></p>
+  </div>
+</div>
+{% endblock %}

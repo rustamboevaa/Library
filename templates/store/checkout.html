@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Buyurtma — Kitob Olami{% endblock %}
+{% block content %}
+<div class="checkout-wrap"><section><p class="eyebrow">SO'NGGI QADAM</p><h1>Buyurtmani rasmiylashtirish</h1>
+<form method="post" class="checkout-form">{% csrf_token %}
+<label>Ism-familiya<input name="customer_name" required placeholder="Ismingiz"></label>
+<label>Telefon raqam<input name="phone" required placeholder="+998 90 123 45 67"></label>
+<label>Yetkazib berish manzili<textarea name="address" required rows="3" placeholder="Viloyat, shahar, ko'cha, uy"></textarea></label>
+<label>Izoh (ixtiyoriy)<textarea name="note" rows="2" placeholder="Qo'shimcha ma'lumot"></textarea></label>
+<button class="btn" type="submit">Buyurtmani tasdiqlash</button></form></section>
+<aside class="summary"><h2>Buyurtmangiz</h2>{% for item in items %}<div class="summary-line"><span>{{ item.book.title }} × {{ item.quantity }}</span><strong>{{ item.subtotal|floatformat:0 }}</strong></div>{% endfor %}<div class="summary-line total-line"><span>Jami</span><strong>{{ total|floatformat:0 }} so'm</strong></div><p class="hint">To'lov va yetkazib berish tafsilotlari do'kon tomonidan bog'lanib aniqlashtiriladi.</p></aside></div>
+{% endblock %}

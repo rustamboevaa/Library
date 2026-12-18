@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Buyurtma qabul qilindi{% endblock %}
+{% block content %}
+<div class="empty success"><div class="empty-icon">✓</div><p class="eyebrow">MUVAFFAQIYATLI</p><h1>Buyurtmangiz qabul qilindi!</h1><p>Buyurtma raqami: <strong>#{{ order.id }}</strong></p><p>Hurmatli {{ order.customer_name }}, tez orada siz bilan bog'lanamiz.</p><a class="btn" href="{% url 'store:home' %}">Bosh sahifaga qaytish</a></div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Kitob Olami{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav">
+    <a class="logo" href="{% url 'store:home' %}">📚 Kitob Olami</a>
+    <nav><a href="{% url 'store:home' %}">Bosh sahifa</a><a href="{% url 'store:cart' %}">Savatcha <span class="cart-count">{{ cart_count }}</span></a></nav>
+  </div>
+</header>
+<main class="container">
+  {% if messages %}<div class="messages">{% for message in messages %}<p class="message {{ message.tags }}">{{ message }}</p>{% endfor %}</div>{% endif %}
+  {% block content %}{% endblock %}
+</main>
+<footer><div class="container">© 2026 Kitob Olami · Kitob — bilim kaliti.</div></footer>
+</body>
+</html>
